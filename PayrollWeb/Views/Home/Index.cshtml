@@ -1,0 +1,111 @@
+﻿@using buoi1_quanlinhanvien.Payroll.Core
+@model List<NhanVien>
+
+<div class="container mt-5">
+    <h2 class="text-primary text-center fw-bold">BẢNG LƯƠNG KIỂM THỬ (LOGIC C#)</h2>
+    <p class="text-center text-muted">Dữ liệu được tính toán trực tiếp từ thư viện <code>buoi1_quanlinhanvien</code></p>
+    
+    <table class="table table-bordered table-striped mt-4 align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Thông Tin NV</th>
+                <th>Lương Gross</th>
+                <th>Phạt Nghỉ</th>
+                <th>Thuế & BH</th>
+                <th class="bg-success text-white">THỰC LÃNH</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var nv in Model)
+            {
+                // Gọi các hàm tính toán từ thư viện ra biến để dễ hiển thị
+                double luongGross = nv.TinhLuongGross();
+                double thucLanh = nv.TinhThucLanh();
+                double baoHiem = nv.TinhBH();
+                double thue = nv.TinhThueTNCN();
+                
+                // Logic hiển thị ngày nghỉ
+                int soNgayBiTru = nv.TinhSoNgayBiTruLuong(nv.TongSoNgayDaNghi);
+                double tienPhat = nv.TinhLuongNgay() * soNgayBiTru;
+
+                <tr>
+                    <td>
+                        <strong>@nv.HoTen</strong> <br/> 
+                        <span class="badge bg-secondary">@nv.MaNhanVien</span>
+                    </td>
+                    
+                    <td class="fw-bold">
+                        @luongGross.ToString("N0") ₫
+                    </td>
+                    
+                    <td class="text-danger">
+                        @if(soNgayBiTru > 0) 
+                        {
+                             <div>-@tienPhat.ToString("N0") ₫</div>
+                             <small>(Lố @soNgayBiTru ngày)</small>
+                        } 
+                        else 
+                        {
+                            <span class="text-success">0 ₫</span> <br/>
+                            <small class="text-muted">(Nghỉ @nv.TongSoNgayDaNghi ngày - Hợp lệ)</small>
+                        }
+                    </td>
+
+                    <td>
+                        <div class="d-flex justify-content-between">
+                            <span>BH:</span> <span class="text-danger">-@baoHiem.ToString("N0")</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Thuế:</span> <span class="text-danger">-@thue.ToString("N0")</span>
+                        </div>
+                    </td>
+
+                    <td class="fw-bold fs-5 text-success text-end">
+                        @thucLanh.ToString("N0") ₫
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="container mt-4">
+    <h2 class="text-primary text-center">QUẢN LÝ LƯƠNG (DỮ LIỆU SQL SERVER)</h2>
+    
+    <div class="mb-3">
+        <a href="/TestLuong/Create" class="btn btn-success">
+            + Thêm Nhân Viên Mới (Vào DB)
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Mã NV</th>
+                <th>Họ Tên</th>
+                <th>Lương Gross (Tính từ Lib)</th>
+                <th>Thực Lãnh (Tính từ Lib)</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var nv in Model)
+            {
+                <tr>
+                    <td>@nv.MaNhanVien</td>
+                    <td>@nv.HoTen</td>
+                    
+                    <td class="text-end">@nv.TinhLuongGross().ToString("N0")</td>
+                    <td class="text-end fw-bold text-success">@nv.TinhThucLanh().ToString("N0")</td>
+                    
+                    <td class="text-center">
+                        <a href="/TestLuong/Delete?id=@nv.MaNhanVien" 
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Xóa nhân viên này khỏi Database?');">
+                           Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

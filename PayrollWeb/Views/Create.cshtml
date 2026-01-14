@@ -1,0 +1,25 @@
+﻿@model buoi1_quanlinhanvien.Payroll.Core.NhanVien
+
+<div class="container mt-4">
+    <h3>Thêm Nhân Viên Vào Database</h3>
+    <form asp-action="Create" method="post" class="w-50">
+        <div class="mb-3">
+            <label>Mã NV</label>
+            <input name="MaNhanVien" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Họ Tên</label>
+            <input name="HoTen" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Lương Cơ Bản</label>
+            <input name="LuongCoBan" type="number" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Số ngày đã nghỉ</label>
+            <input name="TongSoNgayDaNghi" type="number" class="form-control" value="0" />
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu Database</button>
+        <a href="/TestLuong" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>
